@@ -1,0 +1,155 @@
+[
+  {
+    "file": "demo_oats.png",
+    "lang": "eng",
+    "origin": "Bố cục mô phỏng; mẫu bảng xuất hiện trong dữ liệu phát triển.",
+    "truth": [
+      [
+        "energy",
+        "150",
+        "kcal"
+      ],
+      [
+        "fat",
+        "2.5",
+        "g"
+      ],
+      [
+        "saturated_fat",
+        "0",
+        "g"
+      ],
+      [
+        "trans_fat",
+        "0",
+        "g"
+      ],
+      [
+        "cholesterol",
+        "0",
+        "mg"
+      ],
+      [
+        "sodium",
+        "0",
+        "mg"
+      ],
+      [
+        "carbohydrate",
+        "27",
+        "g"
+      ],
+      [
+        "fiber",
+        "4",
+        "g"
+      ],
+      [
+        "sugars",
+        "0",
+        "g"
+      ],
+      [
+        "protein",
+        "6",
+        "g"
+      ]
+    ]
+  },
+  {
+    "file": "demo_viet.png",
+    "lang": "vie",
+    "origin": "Bố cục mô phỏng; mẫu bảng xuất hiện trong dữ liệu phát triển.",
+    "truth": [
+      [
+        "energy",
+        "230",
+        "kcal"
+      ],
+      [
+        "fat",
+        "7.5",
+        "g"
+      ],
+      [
+        "fiber",
+        "3",
+        "g"
+      ],
+      [
+        "sodium",
+        "180",
+        "mg"
+      ],
+      [
+        "protein",
+        "6",
+        "g"
+      ]
+    ]
+  },
+  {
+    "file": "demo_dark.png",
+    "lang": "eng",
+    "origin": "Bố cục mô phỏng; mẫu bảng xuất hiện trong dữ liệu phát triển.",
+    "truth": [
+      [
+        "energy",
+        "140",
+        "kj"
+      ],
+      [
+        "fat",
+        "1.5",
+        "g"
+      ],
+      [
+        "sugars",
+        "4",
+        "g"
+      ],
+      [
+        "protein",
+        "2",
+        "g"
+      ],
+      [
+        "sodium",
+        "32",
+        "mg"
+      ]
+    ]
+  },
+  {
+    "file": "demo_small.png",
+    "lang": "eng",
+    "origin": "Bố cục mô phỏng; mẫu bảng xuất hiện trong dữ liệu phát triển.",
+    "truth": [
+      [
+        "energy",
+        "180",
+        "kcal"
+      ],
+      [
+        "fat",
+        "6",
+        "g"
+      ],
+      [
+        "fiber",
+        "2",
+        "g"
+      ],
+      [
+        "sodium",
+        "115",
+        "mg"
+      ],
+      [
+        "protein",
+        "5",
+        "g"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,726 @@
+{
+  "rows": [
+    {
+      "field": "energy",
+      "amount": "150",
+      "unit": "kcal",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Calories 150 Calories from.Fat25"
+    },
+    {
+      "field": "fat",
+      "amount": "2.5",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Total Fat 2.5g 4%"
+    },
+    {
+      "field": "saturated_fat",
+      "amount": "0",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Saturated Fat Og 0%"
+    },
+    {
+      "field": "trans_fat",
+      "amount": "0",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Trans Fat 0g"
+    },
+    {
+      "field": "cholesterol",
+      "amount": "0",
+      "unit": "mg",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Cholesterol Omg 0%"
+    },
+    {
+      "field": "sodium",
+      "amount": "0",
+      "unit": "mg",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Sodium Omg 0%"
+    },
+    {
+      "field": "fiber",
+      "amount": "4",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Dietary Fiber 4g 15%"
+    },
+    {
+      "field": "sugars",
+      "amount": "0",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Sugars 0g"
+    },
+    {
+      "field": "protein",
+      "amount": "6",
+      "unit": "g",
+      "basis": "Serving Size 1/2 cup oats (40g | Amount Per Serving",
+      "source": "Protein 6g"
+    }
+  ],
+  "warnings": [
+    "Đã đọc O thành 0 trước đơn vị, cần đối chiếu: Saturated Fat Og 0%",
+    "Đã đọc O thành 0 trước đơn vị, cần đối chiếu: Cholesterol Omg 0%",
+    "Đã đọc O thành 0 trước đơn vị, cần đối chiếu: Sodium Omg 0%",
+    "Nhiều giá trị: Total Carbohydrate 27g %6"
+  ],
+  "ocr": "Nutrition Facts\nServing Size 1/2 cup oats (40g\nServings Per Container 260\nAmount Per Serving\nCalories 150 Calories from.Fat25\n%Daily Value*\nTotal Fat 2.5g 4%\nSaturated Fat Og 0%\nTrans Fat 0g\nCholesterol Omg 0%\nSodium Omg 0%\nTotal Carbohydrate 27g %6\nDietary Fiber 4g 15%\nSugars 0g\nProtein 6g",
+  "lines": [
+    {
+      "text": "Nutrition Facts",
+      "tokens": [
+        {
+          "text": "Nutrition Facts",
+          "score": 0.9927417635917664,
+          "box": [
+            [
+              27.0,
+              20.0
+            ],
+            [
+              485.0,
+              22.0
+            ],
+            [
+              485.0,
+              63.0
+            ],
+            [
+              27.0,
+              61.0
+            ]
+          ],
+          "x": 27.0,
+          "y": 41.5,
+          "height": 43.0
+        }
+      ]
+    },
+    {
+      "text": "Serving Size 1/2 cup oats (40g",
+      "tokens": [
+        {
+          "text": "Serving Size 1/2 cup oats (40g",
+          "score": 0.9914544224739075,
+          "box": [
+            [
+              24.0,
+              75.0
+            ],
+            [
+              407.0,
+              77.0
+            ],
+            [
+              407.0,
+              105.0
+            ],
+            [
+              24.0,
+              102.0
+            ]
+          ],
+          "x": 24.0,
+          "y": 89.75,
+          "height": 30.0
+        }
+      ]
+    },
+    {
+      "text": "Servings Per Container 260",
+      "tokens": [
+        {
+          "text": "Servings Per Container 260",
+          "score": 0.9707680940628052,
+          "box": [
+            [
+              26.0,
+              113.0
+            ],
+            [
+              364.0,
+              113.0
+            ],
+            [
+              364.0,
+              137.0
+            ],
+            [
+              26.0,
+              137.0
+            ]
+          ],
+          "x": 26.0,
+          "y": 125.0,
+          "height": 24.0
+        }
+      ]
+    },
+    {
+      "text": "Amount Per Serving",
+      "tokens": [
+        {
+          "text": "Amount Per Serving",
+          "score": 0.974502444267273,
+          "box": [
+            [
+              23.0,
+              184.0
+            ],
+            [
+              241.0,
+              188.0
+            ],
+            [
+              241.0,
+              212.0
+            ],
+            [
+              22.0,
+              209.0
+            ]
+          ],
+          "x": 22.0,
+          "y": 198.25,
+          "height": 28.0
+        }
+      ]
+    },
+    {
+      "text": "Calories 150 Calories from.Fat25",
+      "tokens": [
+        {
+          "text": "Calories from.Fat25",
+          "score": 0.9547597765922546,
+          "box": [
+            [
+              274.0,
+              233.0
+            ],
+            [
+              519.0,
+              233.0
+            ],
+            [
+              519.0,
+              255.0
+            ],
+            [
+              274.0,
+              255.0
+            ]
+          ],
+          "x": 274.0,
+          "y": 244.0,
+          "height": 22.0
+        },
+        {
+          "text": "Calories 150",
+          "score": 0.997265636920929,
+          "box": [
+            [
+              25.0,
+              232.0
+            ],
+            [
+              198.0,
+              232.0
+            ],
+            [
+              198.0,
+              257.0
+            ],
+            [
+              25.0,
+              257.0
+            ]
+          ],
+          "x": 25.0,
+          "y": 244.5,
+          "height": 25.0
+        }
+      ]
+    },
+    {
+      "text": "%Daily Value*",
+      "tokens": [
+        {
+          "text": "%Daily Value*",
+          "score": 0.9317672252655029,
+          "box": [
+            [
+              374.0,
+              284.0
+            ],
+            [
+              529.0,
+              284.0
+            ],
+            [
+              529.0,
+              305.0
+            ],
+            [
+              374.0,
+              305.0
+            ]
+          ],
+          "x": 374.0,
+          "y": 294.5,
+          "height": 21.0
+        }
+      ]
+    },
+    {
+      "text": "Total Fat 2.5g 4%",
+      "tokens": [
+        {
+          "text": "Total Fat 2.5g",
+          "score": 0.9999387860298157,
+          "box": [
+            [
+              23.0,
+              321.0
+            ],
+            [
+              213.0,
+              327.0
+            ],
+            [
+              212.0,
+              358.0
+            ],
+            [
+              22.0,
+              353.0
+            ]
+          ],
+          "x": 22.0,
+          "y": 339.75,
+          "height": 37.0
+        },
+        {
+          "text": "4%",
+          "score": 0.9993165731430054,
+          "box": [
+            [
+              477.0,
+              324.0
+            ],
+            [
+              527.0,
+              324.0
+            ],
+            [
+              527.0,
+              356.0
+            ],
+            [
+              477.0,
+              356.0
+            ]
+          ],
+          "x": 477.0,
+          "y": 340.0,
+          "height": 32.0
+        }
+      ]
+    },
+    {
+      "text": "Saturated Fat Og 0%",
+      "tokens": [
+        {
+          "text": "0%",
+          "score": 0.9974472522735596,
+          "box": [
+            [
+              477.0,
+              372.0
+            ],
+            [
+              526.0,
+              372.0
+            ],
+            [
+              526.0,
+              404.0
+            ],
+            [
+              477.0,
+              404.0
+            ]
+          ],
+          "x": 477.0,
+          "y": 388.0,
+          "height": 32.0
+        },
+        {
+          "text": "Saturated Fat Og",
+          "score": 0.9797309637069702,
+          "box": [
+            [
+              63.0,
+              372.0
+            ],
+            [
+              266.0,
+              376.0
+            ],
+            [
+              265.0,
+              405.0
+            ],
+            [
+              63.0,
+              400.0
+            ]
+          ],
+          "x": 63.0,
+          "y": 388.25,
+          "height": 33.0
+        }
+      ]
+    },
+    {
+      "text": "Trans Fat 0g",
+      "tokens": [
+        {
+          "text": "Trans Fat 0g",
+          "score": 0.9649062156677246,
+          "box": [
+            [
+              61.0,
+              419.0
+            ],
+            [
+              214.0,
+              422.0
+            ],
+            [
+              213.0,
+              454.0
+            ],
+            [
+              61.0,
+              450.0
+            ]
+          ],
+          "x": 61.0,
+          "y": 436.25,
+          "height": 35.0
+        }
+      ]
+    },
+    {
+      "text": "Cholesterol Omg 0%",
+      "tokens": [
+        {
+          "text": "Cholesterol Omg",
+          "score": 0.9845500588417053,
+          "box": [
+            [
+              24.0,
+              465.0
+            ],
+            [
+              253.0,
+              471.0
+            ],
+            [
+              253.0,
+              502.0
+            ],
+            [
+              23.0,
+              497.0
+            ]
+          ],
+          "x": 23.0,
+          "y": 483.75,
+          "height": 37.0
+        },
+        {
+          "text": "0%",
+          "score": 0.997133195400238,
+          "box": [
+            [
+              477.0,
+              468.0
+            ],
+            [
+              526.0,
+              468.0
+            ],
+            [
+              526.0,
+              500.0
+            ],
+            [
+              477.0,
+              500.0
+            ]
+          ],
+          "x": 477.0,
+          "y": 484.0,
+          "height": 32.0
+        }
+      ]
+    },
+    {
+      "text": "Sodium Omg 0%",
+      "tokens": [
+        {
+          "text": "0%",
+          "score": 0.9994039535522461,
+          "box": [
+            [
+              477.0,
+              515.0
+            ],
+            [
+              527.0,
+              515.0
+            ],
+            [
+              527.0,
+              548.0
+            ],
+            [
+              477.0,
+              548.0
+            ]
+          ],
+          "x": 477.0,
+          "y": 531.5,
+          "height": 33.0
+        },
+        {
+          "text": "Sodium Omg",
+          "score": 0.9838587641716003,
+          "box": [
+            [
+              24.0,
+              518.0
+            ],
+            [
+              195.0,
+              520.0
+            ],
+            [
+              194.0,
+              549.0
+            ],
+            [
+              23.0,
+              547.0
+            ]
+          ],
+          "x": 23.0,
+          "y": 533.5,
+          "height": 31.0
+        }
+      ]
+    },
+    {
+      "text": "Total Carbohydrate 27g %6",
+      "tokens": [
+        {
+          "text": "%6",
+          "score": 0.9991896748542786,
+          "box": [
+            [
+              478.0,
+              560.0
+            ],
+            [
+              527.0,
+              563.0
+            ],
+            [
+              525.0,
+              597.0
+            ],
+            [
+              476.0,
+              594.0
+            ]
+          ],
+          "x": 476.0,
+          "y": 578.5,
+          "height": 37.0
+        },
+        {
+          "text": "Total Carbohydrate 27g",
+          "score": 0.9923959374427795,
+          "box": [
+            [
+              25.0,
+              564.0
+            ],
+            [
+              353.0,
+              568.0
+            ],
+            [
+              352.0,
+              597.0
+            ],
+            [
+              24.0,
+              592.0
+            ]
+          ],
+          "x": 24.0,
+          "y": 580.25,
+          "height": 33.0
+        }
+      ]
+    },
+    {
+      "text": "Dietary Fiber 4g 15%",
+      "tokens": [
+        {
+          "text": "15%",
+          "score": 0.9988618493080139,
+          "box": [
+            [
+              459.0,
+              613.0
+            ],
+            [
+              526.0,
+              613.0
+            ],
+            [
+              526.0,
+              643.0
+            ],
+            [
+              459.0,
+              643.0
+            ]
+          ],
+          "x": 459.0,
+          "y": 628.0,
+          "height": 30.0
+        },
+        {
+          "text": "Dietary Fiber 4g",
+          "score": 0.9997928142547607,
+          "box": [
+            [
+              62.0,
+              611.0
+            ],
+            [
+              259.0,
+              615.0
+            ],
+            [
+              259.0,
+              647.0
+            ],
+            [
+              62.0,
+              644.0
+            ]
+          ],
+          "x": 62.0,
+          "y": 629.25,
+          "height": 36.0
+        }
+      ]
+    },
+    {
+      "text": "Sugars 0g",
+      "tokens": [
+        {
+          "text": "Sugars 0g",
+          "score": 0.9817147850990295,
+          "box": [
+            [
+              61.0,
+              660.0
+            ],
+            [
+              189.0,
+              664.0
+            ],
+            [
+              188.0,
+              696.0
+            ],
+            [
+              60.0,
+              693.0
+            ]
+          ],
+          "x": 60.0,
+          "y": 678.25,
+          "height": 36.0
+        }
+      ]
+    },
+    {
+      "text": "Protein 6g",
+      "tokens": [
+        {
+          "text": "Protein 6g",
+          "score": 0.9998747110366821,
+          "box": [
+            [
+              23.0,
+              706.0
+            ],
+            [
+              170.0,
+              711.0
+            ],
+            [
+              168.0,
+              743.0
+            ],
+            [
+              22.0,
+              737.0
+            ]
+          ],
+          "x": 22.0,
+          "y": 724.25,
+          "height": 37.0
+        }
+      ]
+    }
+  ],
+  "processing": {
+    "rectified": false,
+    "scale": 1,
+    "highlight_pixels": 153214
+  },
+  "table": {
+    "xyxy": [
+      168,
+      94,
+      719,
+      873
+    ],
+    "confidence": 0.8487923741340637,
+    "threshold": 0.61,
+    "mode": "yolo",
+    "imgsz": 640,
+    "candidates": 1
+  },
+  "timings": {
+    "detect": 3.78,
+    "dip": 0.317,
+    "ocr_dip": 121.111,
+    "parse_dip": 0.015,
+    "total": 125.223
+  }
+}

@@ -1,0 +1,9 @@
+file,mode,threshold,detected,cer,wer,tp,fp,fn,present_hit,present_miss,absent_false,absent_correct,seconds
+demo_oats.png,raw,0.61,True,,,10,0,0,10,0,0,1,79.8
+demo_oats.png,dip,0.61,True,,,9,0,1,9,1,0,1,125.232
+demo_viet.png,raw,0.61,False,,,0,0,5,0,5,0,6,4.986
+demo_viet.png,dip,0.61,False,,,0,0,5,0,5,0,6,3.895
+demo_dark.png,raw,0.61,False,,,0,0,5,0,5,0,6,6.848
+demo_dark.png,dip,0.61,False,,,0,0,5,0,5,0,6,5.68
+demo_small.png,raw,0.61,False,,,0,0,5,0,5,0,6,4.877
+demo_small.png,dip,0.61,False,,,0,0,5,0,5,0,6,3.232

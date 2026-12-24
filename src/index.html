@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>NutritionOCR v3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f6f3;
+      color: #152f30;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #103f3c;
+      color: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header b {
+      font-size: 22px;
+    }
+    header span {
+      color: #bdebd7;
+      font-size: 14px;
+    }
+    main {
+      max-width: 1340px;
+      padding: 24px 4%;
+      margin: auto;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 39px);
+      margin: 6px 0;
+    }
+    p {
+      margin: 6px 0 18px;
+      color: #476264;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    .pick,
+    input[type="number"] {
+      padding: 9px 13px;
+      border: 1px solid #c2d3ce;
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+    }
+    button:hover,
+    .pick:hover {
+      background: #d4e9e0;
+    }
+    .primary,
+    button.active {
+      background: #096651;
+      color: white;
+      border-color: #096651;
+    }
+    .primary:hover {
+      background: #084539;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .toolbar,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    input[type="number"] {
+      width: 88px;
+    }
+    #files {
+      max-width: 290px;
+    }
+    #files::file-selector-button {
+      background: #def1e8;
+      color: #16493a;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #status {
+      padding: 10px 0;
+      color: #265b53;
+    }
+    nav {
+      margin: 10px 0;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 22px;
+    }
+    article {
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #dae5df;
+      border-radius: 12px;
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 420px;
+      object-fit: contain;
+      background: #edf1ed;
+    }
+    small {
+      color: #516665;
+    }
+    #steps button {
+      font-size: 14px;
+      padding: 6px 9px;
+    }
+    #confidence {
+      font-size: 15px;
+      color: #106552;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+    }
+    td,
+    th {
+      padding: 9px 6px;
+      text-align: left;
+      border-bottom: 1px solid #e4ebe7;
+    }
+    th {
+      background: #eff6f2;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 14px/1.55 monospace;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    #warnings {
+      color: #8c4d0d;
+      font-size: 14px;
+      white-space: pre-line;
+      margin: 12px 0;
+    }
+    #clock {
+      font-size: 14px;
+      color: #406456;
+    }
+    #compare {
+      margin-top: 18px;
+    }
+    .pair > div {
+      min-width: 0;
+    }
+    #error {
+      color: #a43c1b;
+    }
+    #export {
+      margin-top: 16px;
+    }
+    .toolbar label {
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .layout,
+      .pair {
+        grid-template-columns: 1fr;
+      }
+      img {
+        height: 320px;
+      }
+      article {
+        padding: 14px;
+      }
+    }
+  </style>
+  <header>
+    <b>NutritionOCR <span>v3</span></b
+    ><span>YOLOv8n · PaddleOCR</span>
+  </header>
+  <main>
+    <h1>Trích xuất bảng dinh dưỡng</h1>
+    <p>
+      Chọn một hoặc nhiều ảnh bao bì. Với bảng có một cột hàm lượng, bạn có thể
+      đối chiếu từng dòng trước khi xuất dữ liệu.
+    </p>
+    <fieldset class="toolbar" id="settings">
+      <input
+        type="file"
+        id="files"
+        multiple
+        accept="image/jpeg,image/png,image/webp"
+      /><select id="lang" aria-label="Ngôn ngữ">
+        <option value="vie+eng">Việt + Anh</option>
+        <option value="vie">Tiếng Việt</option>
+        <option value="eng">Tiếng Anh</option></select
+      ><label
+        >Ngưỡng YOLO
+        <input
+          id="conf"
+          type="number"
+          min="0.01"
+          max="1"
+          step=".01"
+          value="0.61" /></label
+      ><label><input type="checkbox" id="crop" />Ảnh đã cắt</label
+      ><button class="primary" id="run">Trích xuất</button>
+    </fieldset>
+    <div id="status" role="status"></div>
+    <nav id="queue"></nav>
+    <p id="error"></p>
+    <section id="report" hidden>
+      <div class="layout">
+        <article>
+          <h2>Vùng bảng <span id="confidence"></span></h2>
+          <nav id="steps"></nav>
+          <img id="view" alt="Ảnh theo bước xử lý" /><small id="info"></small>
+        </article>
+        <article>
+          <h2 id="count"></h2>
+          <p id="basis"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thành phần</th>
+                  <th>Gốc</th>
+                  <th>Sau DIP</th>
+                  <th>Dòng sau DIP</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="warnings"></div>
+          <div id="clock"></div>
+        </article>
+      </div>
+      <article id="compare">
+        <h2>Đối chiếu văn bản OCR</h2>
+        <div class="pair">
+          <div>
+            <b>Vùng cắt gốc</b>
+            <pre id="raw"></pre>
+          </div>
+          <div>
+            <b>Sau xử lý OpenCV</b>
+            <pre id="dip"></pre>
+          </div>
+        </div>
+      </article>
+    </section>
+    <div id="export" hidden>
+      <button id="csv">Tải CSV</button> <button id="json">Tải JSON</button>
+    </div>
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const results = [];
+    const labels = {
+      energy: "Năng lượng",
+      protein: "Chất đạm",
+      fat: "Chất béo",
+      saturated_fat: "Béo bão hòa",
+      trans_fat: "Béo chuyển hóa",
+      sodium: "Natri",
+      salt: "Muối",
+      fiber: "Chất xơ",
+      sugars: "Đường",
+      carbohydrate: "Carbohydrate",
+      cholesterol: "Cholesterol",
+    };
+    function tab(parent, title, action) {
+      const button = document.createElement("button");
+      button.textContent = title;
+      button.onclick = () => {
+        for (const b of parent.children)
+          b.classList.toggle("active", b === button);
+        action();
+      };
+      parent.append(button);
+      return button;
+    }
+    function show(d) {
+      el("report").hidden = !!d.error;
+      el("error").textContent = d.error || "";
+      if (d.error) return;
+      el("confidence").textContent =
+        d.table.confidence === null
+          ? "· Ảnh đã cắt"
+          : "· YOLO " + (100 * d.table.confidence).toFixed(1) + "%";
+      el("steps").replaceChildren();
+      for (const [key, title] of Object.entries({
+        detect: "Định vị",
+        crop: "Cắt bảng",
+        flat: "Nắn ảnh",
+        highlights: "Giảm chói",
+        clahe: "CLAHE",
+      })) {
+        tab(el("steps"), title, () => {
+          el("view").src = "data:image/jpeg;base64," + d.images[key];
+          el("info").textContent =
+            key === "flat"
+              ? d.processing.rectified
+                ? "Đã hiệu chỉnh phối cảnh."
+                : "Giữ vùng cắt vì thiếu đường biên phù hợp."
+              : key === "highlights"
+                ? d.processing.highlight_pixels + " điểm ảnh được điều chỉnh."
+                : title;
+        });
+      }
+      el("steps").firstChild.click();
+      el("count").textContent = d.rows.length + " dòng sau xử lý ảnh";
+      el("basis").textContent =
+        d.rows[0]?.basis || "Cần kiểm tra khẩu phần trên ảnh";
+      el("warnings").textContent = d.warnings.join("\n");
+      el("rows").replaceChildren();
+      const fields = new Set([...d.rows, ...d.before.rows].map((r) => r.field));
+      for (const key of fields) {
+        const list = (rows) => rows.filter((r) => r.field === key);
+        const values = (rows) =>
+          list(rows)
+            .map((r) => r.amount + " " + r.unit)
+            .join(", ") || "—";
+        const tr = el("rows").insertRow();
+        for (const v of [
+          labels[key] || key,
+          values(d.before.rows),
+          values(d.rows),
+          list(d.rows)
+            .map((r) => r.source)
+            .join(" / "),
+        ])
+          tr.insertCell().textContent = v;
+      }
+      el("raw").textContent = d.before.ocr || "Chưa đọc được chữ";
+      el("dip").textContent = d.ocr || "Chưa đọc được chữ";
+      const t = d.timings;
+      el("clock").textContent =
+        "Thời gian (giây) · Định vị " +
+        t.detect +
+        " · DIP " +
+        t.dip +
+        " · OCR gốc " +
+        t.ocr_raw +
+        " · OCR sau DIP " +
+        t.ocr_dip +
+        " · Ghép dòng " +
+        (t.parse_raw + t.parse_dip).toFixed(3) +
+        " · Tổng " +
+        t.total;
+    }
+    function reset() {
+      results.length = 0;
+      el("report").hidden = el("export").hidden = true;
+      el("queue").replaceChildren();
+      for (const id of ["status", "error"]) el(id).textContent = "";
+    }
+    el("files").onchange = reset;
+    el("crop").onchange = () => (el("conf").disabled = el("crop").checked);
+    el("run").onclick = async () => {
+      const files = [...el("files").files];
+      if (!files.length) {
+        el("status").textContent = "Hãy chọn ảnh cần đọc.";
+        return;
+      }
+      if (!el("conf").reportValidity()) return;
+      reset();
+      el("settings").disabled = true;
+      for (const file of files) {
+        el("status").textContent =
+          "Đang đọc " +
+          (results.length + 1) +
+          "/" +
+          files.length +
+          " · " +
+          file.name;
+        let d;
+        try {
+          const res = await fetch("/extract", {
+            method: "POST",
+            body: file,
+            headers: {
+              "X-Language": el("lang").value,
+              "X-Confidence": el("conf").value || ".61",
+              "X-Cropped": el("crop").checked ? "1" : "0",
+            },
+          });
+          d = await res.json();
+        } catch (e) {
+          d = { error: "Mất kết nối với máy chủ. " + e.message };
+        }
+        d.file = file.name;
+        results.push(d);
+        const b = tab(el("queue"), file.name + (d.error ? " · Lỗi" : ""), () =>
+          show(d),
+        );
+        if (results.length === 1) b.click();
+      }
+      el("settings").disabled = false;
+      el("status").textContent =
+        "Đã xử lý " +
+        results.length +
+        " ảnh · " +
+        results.filter((d) => d.error).length +
+        " lỗi";
+      el("export").hidden = false;
+    };
+    function save(ext, text) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text]));
+      a.download = "NutritionOCR." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    el("json").onclick = () => {
+      const data = results.map(({ images, preview, csv, ...entry }) => entry);
+      save("json", JSON.stringify(data.length === 1 ? data[0] : data, null, 2));
+    };
+    el("csv").onclick = () => {
+      const lines = [
+        ["file", "mode", "field", "amount", "unit", "basis", "source", "error"],
+      ];
+      for (const d of results) {
+        if (d.error) {
+          lines.push([d.file, "", "", "", "", "", "", d.error]);
+          continue;
+        }
+        for (const [mode, part] of [
+          ["raw", d.before],
+          ["dip", d],
+        ]) {
+          if (!part.rows.length)
+            lines.push([
+              d.file,
+              mode,
+              "",
+              "",
+              "",
+              "",
+              "",
+              part.warnings.join(" "),
+            ]);
+          for (const r of part.rows)
+            lines.push([
+              d.file,
+              mode,
+              r.field,
+              r.amount,
+              r.unit,
+              r.basis,
+              r.source,
+              "",
+            ]);
+        }
+      }
+      function quote(value) {
+        let s = String(value);
+        if (/^[=+@-]/.test(s)) s = "'" + s;
+        return '"' + s.replaceAll('"', '""') + '"';
+      }
+      save(
+        "csv",
+        "\uFEFF" + lines.map((row) => row.map(quote).join(",")).join("\r\n"),
+      );
+    };
+  </script>
+</html>
